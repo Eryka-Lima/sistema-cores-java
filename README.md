@@ -14,6 +14,7 @@ Busca por código HEX.
 Herança e Programação Orientada a Objetos.
 
 # Como executar
+utilize o http://localhost:8080/
 Execute o script sql/banco.sql no MySQL.
 Configure a senha do banco em Conexao.java.
 Abra o projeto no IntelliJ IDEA.

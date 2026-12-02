@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema de Gestão de Cores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topo">
+    <h1>Sistema de Gestão de Cores</h1>
+    <button class="btn btn-primario" id="btn-nova">Nova cor</button>
+</header>
+
+<main>
+    <section class="controles">
+        <div class="filtros" role="tablist" aria-label="Filtrar por tipo">
+            <button role="tab" class="filtro ativo" data-filtro="todas">Todas <b id="n-total">0</b></button>
+            <button role="tab" class="filtro" data-filtro="COMUM">Comuns <b id="n-comuns">0</b></button>
+            <button role="tab" class="filtro" data-filtro="ESPECIAL">Especiais <b id="n-especiais">0</b></button>
+            <button role="tab" class="filtro" data-filtro="METALICA">Metálicas <b id="n-metalicas">0</b></button>
+        </div>
+        <label class="busca">
+            <span class="sr">Pesquisar por nome da cor</span>
+            <input type="search" id="busca" placeholder="Pesquisar por nome da cor">
+        </label>
+    </section>
+
+    <p id="aviso" class="aviso" role="status" hidden></p>
+    <section id="grade" class="grade" aria-live="polite"></section>
+</main>
+
+<dialog id="dialogo">
+    <form id="form" novalidate>
+        <h2 id="titulo-form">Nova cor</h2>
+
+        <label>Nome
+            <input name="nome" maxlength="50" required>
+        </label>
+        <label>Família
+            <input name="familia" maxlength="50" placeholder="Ex.: Vermelhos" required>
+        </label>
+
+        <div class="linha-hex">
+            <label>Código HEX
+                <input name="codigoHex" id="hex" maxlength="7" placeholder="#FFD700" required>
+            </label>
+            <input type="color" id="seletor" value="#FFD700" aria-label="Escolher cor">
+        </div>
+
+        <fieldset>
+            <legend>Tipo</legend>
+            <label class="opcao"><input type="radio" name="tipo" value="COMUM" checked> Comum</label>
+            <label class="opcao"><input type="radio" name="tipo" value="ESPECIAL"> Especial</label>
+        </fieldset>
+
+        <div id="campos-especiais" hidden>
+            <label class="opcao"><input type="checkbox" name="metalica"> Cor metálica</label>
+            <label>Acabamento
+                <select name="acabamento">
+                    <option value="">Selecione</option>
+                    <option>Fosco</option>
+                    <option>Acetinado</option>
+                    <option>Brilhante</option>
+                    <option>Perolado</option>
+                    <option>Cromado</option>
+                    <option>Texturizado</option>
+                </select>
+            </label>
+        </div>
+
+        <p id="erro-form" class="erro" role="alert" hidden></p>
+
+        <div class="acoes">
+            <button type="button" class="btn" id="btn-cancelar">Cancelar</button>
+            <button type="submit" class="btn btn-primario">Salvar cor</button>
+        </div>
+    </form>
+</dialog>
+
+<script src="js/script.js"></script>
+</body>
+</html>
